@@ -3,6 +3,10 @@ import Navbar from '@/components/guia/Navbar';
 import PerfilProfissionalSection from '@/components/guia/PerfilProfissionalSection';
 import FamilySection from '@/components/guia/FamilySection';
 import CarouselSection from '@/components/guia/CarouselSection';
+import InstitutionsSection from '@/components/guia/InstitutionsSection';
+import CrerEmCasa from '@/components/guia/CrerEmCasa';
+import VantagensSection from '@/components/guia/VantagensSection';
+import GratuitosSection from '@/components/guia/GratuitosSection';
 import MarketingSection from '@/components/guia/MarketingSection';
 import ConclusaoSection from '@/components/guia/ConclusaoSection';
 import Footer from '@/components/guia/Footer';
@@ -24,6 +28,10 @@ const Index = () => {
       <PerfilProfissionalSection />
       <FamilySection />
       <CarouselSection />
+      <InstitutionsSection />
+      <CrerEmCasa />
+      <VantagensSection />
+      <GratuitosSection />
       <MarketingSection />
       <ConclusaoSection />
       <Footer />
