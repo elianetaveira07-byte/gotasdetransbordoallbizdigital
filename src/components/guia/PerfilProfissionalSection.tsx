@@ -10,7 +10,7 @@ const pilares = ['Marketing Operations', 'CRM + WhatsApp', 'Delivery & PDV', 'Me
 const numeros = [
   { value: '12×', label: 'faturamento diário em 90–120 dias', sub: 'negócio próprio de food service' },
   { value: '7 semanas', label: 'para implantar um setor interno de marketing do zero', sub: 'com o time treinado' },
-  { value: '30 · 60 · 90', label: 'roadmap de marketing 360° em 8 camadas', sub: 'pronto para execução' },
+  { value: '30 · 60 · 90', label: 'planejamento de marketing 360° por etapas', sub: 'adaptado ao diagnóstico de cada operação' },
 ];
 
 const especialidades = [
@@ -28,14 +28,14 @@ const experiencias = [
     'Mensuração completa (Pixel, GTM, GA4, conversões) e CRM com WhatsApp oficial, time treinado e conta com qualidade Alta.',
     '4 sistemas internos com IA sob direção humana, incluindo painel de CAC, CPL, LTV e ROI e um verificador de conformidade de conteúdo.',
   ] },
-  { icon: Store, period: '2026 · atuação independente', role: 'Infraestrutura Digital — Projetos para Restaurantes', note: 'clientes em sigilo', items: [
-    'Implantação Meta em 12 fases sobre estrutura herdada: portfólio, Página, Instagram preservado, anúncios, WhatsApps, domínio, e-mail e Pixel/CAPI.',
-    'Plano de SEO local + GEO: dados padronizados em diretórios, Google Perfil, avaliações e site com cardápio e FAQ legíveis para buscadores e IAs.',
-    'Proposta transparente: setup pontual, operação mensal, custos de terceiros no CNPJ do cliente e entrega documentada com treinamento.',
+  { icon: Store, period: '2026 · planejamento documentado', role: 'Infraestrutura Digital — Projetos para Restaurantes', note: 'propostas sujeitas à aprovação · nomes preservados', items: [
+    'Projeto Meta elaborado em 12 fases: segurança, portfólio, nova Página, Instagram preservado, anúncios, WhatsApps, domínio, e-mail e mensuração.',
+    'Diagnóstico de busca local e plano de SEO local + GEO: correção de dados em diretórios, Google Perfil, avaliações e site com cardápio e FAQ.',
+    'Proposta comercial com implantação pontual, operação mensal e módulos separados de CRM, cardápio e PDV. Custos de terceiros no CNPJ do cliente, sem promessa de vendas ou posição no Google.',
   ] },
   { icon: Workflow, period: 'Projeto autoral · protótipo', role: 'Máquina de Vendas com WhatsApp e IA', note: 'demo executiva', items: [
     'Operação de ponta a ponta com o CRM como fonte da verdade: tráfego, Click-to-WhatsApp, SDR com IA, vendedor humano e retenção.',
-    'Integração com n8n, webhooks e API oficial do WhatsApp, com painel de comando da operação.',
+    'Arquitetura proposta com n8n, webhooks e API oficial do WhatsApp e painel de comando. Protótipo para validação antes da implantação, não uma operação em produção.',
   ] },
 ];
 
@@ -153,6 +153,20 @@ const PerfilProfissionalSection = () => (
         </div>
       </div>
 
+      <div className="mb-12 border-y border-border py-8">
+        <Tag>Suporte e implantação de sistemas</Tag>
+        <h2 className="font-serif text-2xl md:text-3xl font-semibold text-foreground mb-3">Entender, configurar, treinar e acompanhar</h2>
+        <p className="text-guia-text-muted leading-[1.8] max-w-3xl">
+          Minha experiência também se aplica a equipes de software e atendimento: conhecer a operação do cliente,
+          configurar sistemas e integrações, organizar cadastros e permissões, documentar processos e treinar quem
+          vai usar a ferramenta. A entrega só faz sentido quando a equipe consegue trabalhar com ela na rotina.
+        </p>
+        <p className="mt-3 text-sm text-guia-text-muted leading-[1.75]">
+          CRM e WhatsApp oficial com equipe treinada já fazem parte da experiência documentada.
+          Cardápio próprio, PDV e delivery aparecem nos projetos como módulos previstos, implantados conforme escopo e aprovação.
+        </p>
+      </div>
+
       <div className="mb-12">
         <Tag>Método · roadmap 30 · 60 · 90</Tag>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -163,6 +177,7 @@ const PerfilProfissionalSection = () => (
             </div>
           ))}
         </div>
+        <p className="mt-4 text-sm text-guia-text-muted leading-relaxed">Roteiro de planejamento, não promessa de prazo ou resultado. A execução depende dos acessos, das aprovações e das integrações disponíveis.</p>
       </div>
 
       <div>
