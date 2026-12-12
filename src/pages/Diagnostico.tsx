@@ -23,7 +23,7 @@ import Footer from '@/components/guia/Footer';
 import ScrollToTop from '@/components/guia/ScrollToTop';
 import { setPageMeta } from '@/lib/pageMeta';
 import heroImg from '@/assets/diagnostico_hero.jpg';
-import relatorioImg from '@/assets/diagnostico_relatorio.jpg';
+import { Button } from '@/components/ui/button';
 import ebookAsset from '@/assets/estrutura_invisivel.pdf.asset.json';
 
 const WA =
@@ -279,35 +279,35 @@ const faixa = (pct: number) => {
   if (pct >= 80)
     return {
       nivel: 'Estrutura madura',
-      cor: 'text-green-300',
-      borda: 'border-green-500/30 bg-green-500/[0.07]',
-      barra: 'bg-green-400',
+      cor: 'text-guia-green',
+      borda: 'border-guia-green/30 bg-guia-green-light',
+      barra: 'bg-guia-green',
       texto:
         'Sua base está acima da média do setor. O trabalho agora é de evidência e manutenção: documentar acessos, revisar trimestralmente e usar os dados que você já tem para decidir onde investir.',
     };
   if (pct >= 55)
     return {
       nivel: 'Estrutura parcial',
-      cor: 'text-yellow-300',
-      borda: 'border-yellow-500/30 bg-yellow-500/[0.07]',
-      barra: 'bg-yellow-400',
+      cor: 'text-guia-amber',
+      borda: 'border-guia-amber/30 bg-guia-amber-light',
+      barra: 'bg-guia-amber',
       texto:
         'O básico existe, mas depende de memória e de pessoas específicas. É o cenário mais comum — e o mais fácil de resolver antes de virar crise, porque ainda há acesso e histórico para trabalhar.',
     };
   if (pct >= 30)
     return {
       nivel: 'Estrutura frágil',
-      cor: 'text-orange-300',
-      borda: 'border-orange-500/30 bg-orange-500/[0.07]',
-      barra: 'bg-orange-400',
+      cor: 'text-diagnostic-warning',
+      borda: 'border-diagnostic-warning/30 bg-diagnostic-warning-light',
+      barra: 'bg-diagnostic-warning',
       texto:
         'Boa parte da operação digital está fora do seu controle direto. Um bloqueio de conta, uma saída de funcionário ou uma notificação já seriam suficientes para parar o faturamento por dias.',
     };
   return {
     nivel: 'Estrutura crítica',
-    cor: 'text-red-300',
-    borda: 'border-red-500/30 bg-red-500/[0.07]',
-    barra: 'bg-red-400',
+    cor: 'text-destructive',
+    borda: 'border-destructive/30 bg-destructive/5',
+    barra: 'bg-destructive',
     texto:
       'Hoje a casa vende apesar da estrutura, não por causa dela. A prioridade não é conteúdo nem anúncio: é recuperar acesso, propriedade e segurança antes de investir mais um real em mídia.',
   };
@@ -438,23 +438,23 @@ const Diagnostico = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#080B11] text-white">
+    <div className="diagnostico-theme min-h-screen bg-background text-foreground">
       {/* Barra superior */}
-      <header className="sticky top-0 z-50 bg-[#080B11]/95 backdrop-blur-md border-b border-white/10">
+      <header className="sticky top-0 z-50 bg-card/95 backdrop-blur-md border-b border-border">
         <div className="container flex items-center justify-between gap-3 py-3">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-white/60 hover:text-white no-underline transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-primary no-underline transition-colors"
           >
             <ArrowLeft className="w-4 h-4" /> Voltar
           </Link>
-          <span className="font-serif text-sm sm:text-base tracking-[0.18em] bg-gradient-to-b from-yellow-200 via-yellow-400 to-yellow-600 bg-clip-text text-transparent">
+          <span className="font-serif text-sm sm:text-base tracking-normal text-primary">
             DIEGO ALLAS
           </span>
         </div>
-        <div className="h-1 w-full bg-white/5">
+        <div className="h-1 w-full bg-muted">
           <div
-            className="h-full bg-gradient-to-r from-yellow-500 to-yellow-300 transition-all duration-300"
+            className="h-full bg-primary transition-all duration-300"
             style={{ width: `${progresso}%` }}
           />
         </div>
@@ -467,39 +467,34 @@ const Diagnostico = () => {
           alt="Cozinha de restaurante à noite vista através de um vidro, com linhas de projeto sobrepostas"
           width={1600}
           height={912}
-          className="absolute inset-0 w-full h-full object-cover opacity-40"
+          className="absolute inset-0 w-full h-full object-contain opacity-20"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#080B11]/80 via-[#080B11]/85 to-[#080B11]" />
+        <div className="absolute inset-0 bg-card/90" />
         <div className="container relative py-16 md:py-24">
-          <span className="text-[11px] font-bold tracking-widest uppercase text-yellow-400 bg-yellow-500/10 border border-yellow-500/30 inline-block px-3.5 py-1.5 rounded-full mb-5">
+          <span className="text-[11px] font-bold tracking-normal uppercase text-primary bg-guia-blue-light border border-primary/20 inline-block px-3.5 py-1.5 rounded-full mb-5">
             Diagnóstico gratuito · 24 pontos · sem cadastro
           </span>
           <h1 className="font-serif text-3xl md:text-5xl font-semibold leading-[1.15] max-w-3xl">
             Descubra, em 6 minutos, o que está{' '}
-            <span className="bg-gradient-to-b from-yellow-200 via-yellow-400 to-yellow-600 bg-clip-text text-transparent">
+            <span className="text-primary">
               fora do seu controle
             </span>{' '}
             na estrutura digital da sua casa.
           </h1>
-          <p className="mt-5 max-w-2xl text-base md:text-lg text-white/70 leading-[1.85]">
+          <p className="mt-5 max-w-2xl text-base md:text-lg text-muted-foreground leading-[1.85]">
             Vinte e quatro perguntas em seis áreas: acesso, segurança, LGPD, canais, dados e rotina. Cada resposta vem
             com a explicação do porquê aquilo importa e o que fazer a respeito. No final você recebe uma pontuação, um
             plano de ação priorizado e pode baixar tudo em um arquivo de texto.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href="#checklist"
-              className="inline-flex items-center gap-2 bg-yellow-500 hover:bg-yellow-400 text-[#0D1117] text-sm font-bold px-7 py-3.5 rounded-full transition-colors no-underline"
-            >
-              Começar o diagnóstico
-            </a>
-            <a
-              href={ebookAsset.url}
-              download="A-Estrutura-Invisivel-Diego-Allas.pdf"
-              className="inline-flex items-center gap-2 border border-yellow-500/40 hover:bg-yellow-500/10 text-yellow-300 text-sm font-semibold px-7 py-3.5 rounded-full transition-colors no-underline"
-            >
-              <Download className="w-4 h-4" /> Baixar o guia em PDF
-            </a>
+            <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal px-7 py-3.5">
+              <a href="#checklist" className="no-underline">Começar o diagnóstico</a>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="h-auto min-h-12 whitespace-normal border-primary/30 bg-card text-primary px-7 py-3.5">
+              <a href={ebookAsset.url} download="A-Estrutura-Invisivel-Diego-Allas.pdf" className="no-underline">
+                <Download className="w-4 h-4" /> Baixar o guia em PDF
+              </a>
+            </Button>
           </div>
           <div className="mt-9 grid grid-cols-2 md:grid-cols-4 gap-3 max-w-3xl">
             {[
@@ -508,20 +503,17 @@ const Diagnostico = () => {
               ['0', 'dado enviado'],
               ['1', 'relatório em .txt'],
             ].map(([n, t]) => (
-              <div key={t} className="bg-white/[0.04] border border-white/10 rounded-xl px-4 py-3.5">
-                <p className="font-serif text-2xl font-semibold text-yellow-300">{n}</p>
-                <p className="text-[11px] uppercase tracking-widest text-white/45 mt-1">{t}</p>
+              <div key={t} className="bg-card border border-border rounded-lg px-4 py-3.5">
+                <p className="font-serif text-2xl font-semibold text-guia-amber">{n}</p>
+                <p className="text-[11px] uppercase tracking-normal text-muted-foreground mt-1">{t}</p>
               </div>
             ))}
           </div>
-          <Link to="/apresentacao" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-sky-300 no-underline hover:text-sky-200">
-            <FileText className="h-4 w-4" /> Conheça uma implantação real documentada
-          </Link>
         </div>
       </section>
 
       {/* Como funciona */}
-      <section className="border-y border-white/10 bg-white/[0.02]">
+      <section className="border-y border-border bg-secondary/50">
         <div className="container py-12 grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
             {
@@ -543,10 +535,10 @@ const Diagnostico = () => {
             const Icon = c.icon;
             return (
               <div key={c.t} className="flex gap-4">
-                <Icon className="w-6 h-6 text-yellow-400 flex-shrink-0 mt-0.5" />
+                <Icon className="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
                 <div>
                   <h3 className="font-serif text-lg font-semibold">{c.t}</h3>
-                  <p className="mt-1.5 text-sm text-white/60 leading-[1.7]">{c.d}</p>
+                  <p className="mt-1.5 text-sm text-muted-foreground leading-[1.7]">{c.d}</p>
                 </div>
               </div>
             );
@@ -558,16 +550,17 @@ const Diagnostico = () => {
       <section id="checklist" className="scroll-mt-[80px] container py-14 md:py-20">
         <div className="max-w-3xl mb-10">
           <h2 className="font-serif text-2xl md:text-3xl font-semibold">Checklist completo da estrutura digital</h2>
-          <p className="mt-3 text-white/65 leading-[1.8]">
+          <p className="mt-3 text-muted-foreground leading-[1.8]">
             Opcional: escreva o nome da casa para que ele apareça no relatório. Nada é enviado — tudo acontece aqui, na
             sua tela.
           </p>
           <input
+            aria-label="Nome do restaurante (opcional)"
             type="text"
             value={nome}
             onChange={(e) => setNome(e.target.value)}
             placeholder="Nome do restaurante (opcional)"
-            className="mt-4 w-full max-w-md bg-white/[0.05] border border-white/15 rounded-full px-5 py-3 text-sm text-white placeholder:text-white/35 outline-none focus:border-yellow-500/60 transition-colors"
+            className="mt-4 w-full max-w-md bg-card border border-input rounded-lg px-5 py-3 text-sm text-foreground placeholder:text-muted-foreground outline-none focus:border-primary focus:ring-2 focus:ring-ring/20 transition-colors"
           />
         </div>
 
@@ -576,23 +569,23 @@ const Diagnostico = () => {
             const Icon = b.icon;
             const dados = resultado.porBloco[bi];
             return (
-              <div key={b.id} className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 md:p-8">
+              <div key={b.id} className="border-t border-border pt-8 md:pt-10">
                 <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
                   <div className="flex gap-4">
-                    <div className="w-11 h-11 rounded-xl bg-yellow-500/10 border border-yellow-500/30 flex items-center justify-center flex-shrink-0">
-                      <Icon className="w-5 h-5 text-yellow-400" />
+                    <div className="w-11 h-11 rounded-lg bg-guia-blue-light border border-primary/20 flex items-center justify-center flex-shrink-0">
+                      <Icon className="w-5 h-5 text-primary" />
                     </div>
                     <div>
-                      <span className="text-[11px] font-bold uppercase tracking-widest text-white/35">
+                      <span className="text-[11px] font-bold uppercase tracking-normal text-muted-foreground">
                         Área {String(bi + 1).padStart(2, '0')}
                       </span>
                       <h3 className="font-serif text-xl md:text-2xl font-semibold leading-snug">{b.titulo}</h3>
-                      <p className="text-sm text-white/55 mt-1">{b.resumo}</p>
+                      <p className="text-sm text-muted-foreground mt-1">{b.resumo}</p>
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="font-serif text-2xl font-semibold text-yellow-300">{dados.pct}%</p>
-                    <p className="text-[10px] uppercase tracking-widest text-white/35">nesta área</p>
+                    <p className="font-serif text-2xl font-semibold text-guia-amber">{dados.pct}%</p>
+                    <p className="text-[10px] uppercase tracking-normal text-muted-foreground">nesta área</p>
                   </div>
                 </div>
 
@@ -600,9 +593,9 @@ const Diagnostico = () => {
                   {b.perguntas.map((p, pi) => {
                     const atual = respostas[p.id];
                     return (
-                      <div key={p.id} className="rounded-xl border border-white/10 bg-white/[0.03] p-5">
-                        <p className="text-sm md:text-[0.95rem] text-white/85 leading-[1.7]">
-                          <span className="text-yellow-400 font-bold mr-2">
+                      <div key={p.id} className="rounded-lg border border-border bg-card p-5 shadow-diagnostic">
+                        <p className="text-sm md:text-[0.95rem] text-foreground leading-[1.7]">
+                          <span className="text-primary font-bold mr-2">
                             {bi + 1}.{pi + 1}
                           </span>
                           {p.q}
@@ -614,40 +607,41 @@ const Diagnostico = () => {
                             const ativo = atual === o.valor;
                             const estilo =
                               o.valor === 'sim'
-                                ? 'bg-green-500/20 border-green-400/50 text-green-300'
+                                ? 'bg-guia-green-light border-guia-green text-guia-green'
                                 : o.valor === 'parcial'
-                                  ? 'bg-yellow-500/20 border-yellow-400/50 text-yellow-300'
-                                  : 'bg-red-500/20 border-red-400/50 text-red-300';
+                                  ? 'bg-guia-amber-light border-guia-amber text-guia-amber'
+                                  : 'bg-destructive/5 border-destructive text-destructive';
                             return (
-                              <button
+                              <Button variant="outline"
                                 key={o.valor}
                                 type="button"
+                                aria-pressed={ativo}
                                 onClick={() => marcar(p.id, o.valor)}
-                                className={`inline-flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-full border transition-colors ${
+                                className={`inline-flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-lg border h-auto min-h-10 whitespace-normal transition-colors ${
                                   ativo
                                     ? estilo
-                                    : 'bg-white/[0.04] border-white/15 text-white/60 hover:border-white/35'
+                                    : 'bg-card border-input text-foreground hover:border-primary hover:bg-guia-blue-light hover:text-primary'
                                 }`}
                               >
                                 <OIcon className="w-3.5 h-3.5" /> {o.label}
-                              </button>
+                              </Button>
                             );
                           })}
                         </div>
 
                         {atual && atual !== 'sim' && (
-                          <div className="mt-4 rounded-lg border border-yellow-500/20 bg-yellow-500/[0.06] p-4 space-y-2">
-                            <p className="text-xs text-white/70 leading-[1.7] flex gap-2">
-                              <Info className="w-3.5 h-3.5 text-yellow-400 flex-shrink-0 mt-0.5" />
+                          <div className="mt-4 rounded-lg border border-guia-amber/25 bg-guia-amber-light/50 p-4 space-y-2">
+                            <p className="text-xs text-muted-foreground leading-[1.7] flex gap-2">
+                              <Info className="w-3.5 h-3.5 text-primary flex-shrink-0 mt-0.5" />
                               <span>
-                                <strong className="text-yellow-300">Por que importa: </strong>
+                                <strong className="text-guia-amber">Por que importa: </strong>
                                 {p.porque}
                               </span>
                             </p>
-                            <p className="text-xs text-white/70 leading-[1.7] flex gap-2">
-                              <Lightbulb className="w-3.5 h-3.5 text-yellow-400 flex-shrink-0 mt-0.5" />
+                            <p className="text-xs text-muted-foreground leading-[1.7] flex gap-2">
+                              <Lightbulb className="w-3.5 h-3.5 text-primary flex-shrink-0 mt-0.5" />
                               <span>
-                                <strong className="text-yellow-300">O que fazer: </strong>
+                                <strong className="text-guia-amber">O que fazer: </strong>
                                 {p.acao}
                               </span>
                             </p>
@@ -663,15 +657,15 @@ const Diagnostico = () => {
         </div>
 
         <div className="mt-10 flex flex-col sm:flex-row items-center gap-4">
-          <button
+          <Button variant="outline"
             type="button"
             onClick={verResultado}
             disabled={respondidas === 0}
-            className="inline-flex items-center justify-center gap-2 bg-yellow-500 hover:bg-yellow-400 disabled:opacity-40 disabled:cursor-not-allowed text-[#0D1117] text-sm font-bold px-8 py-4 rounded-full transition-colors"
+            className="h-auto min-h-12 whitespace-normal bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground px-8 py-4 font-semibold"
           >
             Ver meu resultado
-          </button>
-          <p className="text-xs text-white/45">
+          </Button>
+          <p className="text-xs text-muted-foreground">
             {respondidas} de {totalPerguntas} respondidas
             {!completo && respondidas > 0 && ' — você pode ver o parcial e continuar depois.'}
           </p>
@@ -680,32 +674,22 @@ const Diagnostico = () => {
 
       {/* Resultado */}
       {mostrar && (
-        <section id="resultado" className="scroll-mt-[80px] relative border-t border-white/10 overflow-hidden">
-          <img
-            src={relatorioImg}
-            alt="Planta arquitetônica e molho de chaves douradas sobre mesa de madeira escura"
-            width={1600}
-            height={912}
-            loading="lazy"
-            className="absolute inset-0 w-full h-full object-cover opacity-15"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#080B11] via-[#080B11]/92 to-[#080B11]" />
-
+        <section id="resultado" className="scroll-mt-[80px] relative border-t border-border bg-secondary/50 overflow-hidden">
           <div className="container relative py-14 md:py-20">
-            <div className={`rounded-2xl border p-6 md:p-9 ${f.borda}`}>
-              <span className="text-[11px] font-bold tracking-widest uppercase text-white/40">
+            <div className={`rounded-lg border p-6 md:p-9 ${f.borda}`}>
+              <span className="text-[11px] font-bold tracking-normal uppercase text-muted-foreground">
                 Resultado do diagnóstico
               </span>
               <div className="mt-3 flex flex-wrap items-end gap-x-6 gap-y-2">
-                <p className="font-serif text-5xl md:text-6xl font-semibold text-white">{resultado.pct}%</p>
+                <p className="font-serif text-5xl md:text-6xl font-semibold text-foreground">{resultado.pct}%</p>
                 <h2 className={`font-serif text-2xl md:text-3xl font-semibold ${f.cor}`}>{f.nivel}</h2>
               </div>
-              <div className="mt-4 h-2.5 w-full rounded-full bg-white/10 overflow-hidden">
+              <div className="mt-4 h-2.5 w-full rounded-full bg-muted overflow-hidden">
                 <div className={`h-full rounded-full ${f.barra}`} style={{ width: `${resultado.pct}%` }} />
               </div>
-              <p className="mt-5 text-sm md:text-base text-white/75 leading-[1.85] max-w-3xl">{f.texto}</p>
+              <p className="mt-5 text-sm md:text-base text-muted-foreground leading-[1.85] max-w-3xl">{f.texto}</p>
               {!completo && (
-                <p className="mt-3 text-xs text-white/45">
+                <p className="mt-3 text-xs text-muted-foreground">
                   Resultado parcial: {respondidas} de {totalPerguntas} perguntas respondidas.
                 </p>
               )}
@@ -717,15 +701,15 @@ const Diagnostico = () => {
                 const Icon = b.bloco.icon;
                 const bf = faixa(b.pct);
                 return (
-                  <div key={b.bloco.id} className="rounded-xl border border-white/10 bg-white/[0.04] p-5">
+                  <div key={b.bloco.id} className="rounded-lg border border-border bg-card p-5">
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        <Icon className="w-4.5 h-4.5 text-yellow-400" />
+                        <Icon className="w-4.5 h-4.5 text-primary" />
                         <span className="font-serif text-base font-semibold">{b.bloco.titulo}</span>
                       </div>
                       <span className={`text-sm font-bold ${bf.cor}`}>{b.pct}%</span>
                     </div>
-                    <div className="mt-3 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                    <div className="mt-3 h-1.5 w-full rounded-full bg-muted overflow-hidden">
                       <div className={`h-full rounded-full ${bf.barra}`} style={{ width: `${b.pct}%` }} />
                     </div>
                   </div>
@@ -737,28 +721,28 @@ const Diagnostico = () => {
             <div className="mt-10">
               <h3 className="font-serif text-xl md:text-2xl font-semibold">
                 Plano de ação priorizado{' '}
-                <span className="text-white/40 text-base font-sans font-normal">
+                <span className="text-muted-foreground text-base font-sans font-normal">
                   ({resultado.pendencias.length} ponto{resultado.pendencias.length === 1 ? '' : 's'} em aberto)
                 </span>
               </h3>
               {resultado.pendencias.length === 0 ? (
-                <p className="mt-3 text-white/70 leading-[1.8] max-w-3xl">
+                <p className="mt-3 text-muted-foreground leading-[1.8] max-w-3xl">
                   Nenhum ponto em aberto pelas suas respostas. O próximo passo deixa de ser corrigir e passa a ser
                   comprovar: reunir evidência de cada item e revisar a cada trimestre.
                 </p>
               ) : (
                 <div className="mt-5 space-y-3">
                   {resultado.pendencias.map(({ b, p }, i) => (
-                    <div key={p.id} className="rounded-xl border border-white/10 bg-white/[0.03] p-5">
+                    <div key={p.id} className="rounded-lg border border-border bg-card p-5 shadow-diagnostic">
                       <div className="flex items-start gap-3">
-                        <span className="text-yellow-400 font-bold text-sm mt-0.5">
+                        <span className="text-primary font-bold text-sm mt-0.5">
                           {String(i + 1).padStart(2, '0')}
                         </span>
                         <div>
-                          <p className="text-[11px] font-bold uppercase tracking-widest text-white/35">{b.titulo}</p>
-                          <p className="text-sm text-white/85 leading-[1.7] mt-1">{p.q}</p>
-                          <p className="text-xs text-white/60 leading-[1.7] mt-2">
-                            <strong className="text-yellow-300">O que fazer: </strong>
+                          <p className="text-[11px] font-bold uppercase tracking-normal text-muted-foreground">{b.titulo}</p>
+                          <p className="text-sm text-foreground leading-[1.7] mt-1">{p.q}</p>
+                          <p className="text-xs text-muted-foreground leading-[1.7] mt-2">
+                            <strong className="text-guia-amber">O que fazer: </strong>
                             {p.acao}
                           </p>
                         </div>
@@ -770,37 +754,34 @@ const Diagnostico = () => {
             </div>
 
             {/* Ações */}
-            <div className="mt-10 rounded-2xl border border-yellow-500/25 bg-white/[0.03] p-6 md:p-9">
+            <div className="mt-10 border-t border-border pt-8 md:pt-10">
               <h3 className="font-serif text-xl md:text-2xl font-semibold">Leve esse mapa com você</h3>
-              <p className="mt-2 text-sm text-white/65 leading-[1.8] max-w-2xl">
+              <p className="mt-2 text-sm text-muted-foreground leading-[1.8] max-w-2xl">
                 O relatório sai em arquivo de texto, com pontuação por área, todas as respostas e o plano de ação. Dá
                 para imprimir, mandar para o sócio ou usar como pauta de reunião com a equipe.
               </p>
               <div className="mt-6 flex flex-col sm:flex-row flex-wrap gap-3">
-                <button
+                <Button variant="outline"
                   type="button"
                   onClick={gerarRelatorio}
-                  className="inline-flex items-center justify-center gap-2 bg-yellow-500 hover:bg-yellow-400 text-[#0D1117] text-sm font-bold px-6 py-3.5 rounded-full transition-colors"
+                  className="h-auto min-h-12 whitespace-normal bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground px-6 py-3.5 font-semibold"
                 >
                   <FileText className="w-4 h-4" /> Baixar relatório (.txt)
-                </button>
-                <a
-                  href={WA}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white text-sm font-bold px-6 py-3.5 rounded-full transition-colors no-underline"
-                >
-                  <MessageCircle className="w-4 h-4" /> Conversar sobre o resultado
-                </a>
-                <button
+                </Button>
+                <Button asChild className="h-auto min-h-12 whitespace-normal bg-guia-green text-primary-foreground hover:bg-guia-green/90 px-6 py-3.5">
+                  <a href={WA} target="_blank" rel="noopener noreferrer" className="no-underline">
+                    <MessageCircle className="w-4 h-4" /> Conversar sobre o resultado
+                  </a>
+                </Button>
+                <Button variant="outline"
                   type="button"
                   onClick={reiniciar}
-                  className="inline-flex items-center justify-center gap-2 border border-white/20 hover:bg-white/5 text-white/70 text-sm font-semibold px-6 py-3.5 rounded-full transition-colors"
+                  className="inline-flex items-center justify-center gap-2 border border-white/20 hover:bg-muted text-muted-foreground text-sm font-semibold px-6 py-3.5 rounded-full transition-colors"
                 >
                   <RotateCcw className="w-4 h-4" /> Refazer
-                </button>
+                </Button>
               </div>
-              <p className="mt-5 text-xs text-white/40 leading-[1.7] max-w-2xl">
+              <p className="mt-5 text-xs text-muted-foreground leading-[1.7] max-w-2xl">
                 Este é um diagnóstico de autoavaliação. A auditoria completa verifica cada ponto com evidência —
                 print de acesso, verificação de CNPJ, contrato e registro de consentimento.
               </p>
@@ -809,7 +790,7 @@ const Diagnostico = () => {
         </section>
       )}
 
-      <Footer />
+      <Footer light />
       <ScrollToTop />
     </div>
   );

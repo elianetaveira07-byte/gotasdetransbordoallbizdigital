@@ -51,6 +51,8 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        "diagnostic-warning": "hsl(var(--diagnostic-warning))",
+        "diagnostic-warning-light": "hsl(var(--diagnostic-warning-light))",
         "guia-blue": "hsl(var(--blue))",
         "guia-blue-mid": "hsl(var(--blue-mid))",
         "guia-blue-light": "hsl(var(--blue-light))",
@@ -78,6 +80,7 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       boxShadow: {
+        'diagnostic': 'var(--shadow-diagnostic)',
         'guia': '0 4px 24px hsla(222, 67%, 32%, 0.10)',
         'guia-lg': '0 8px 40px hsla(222, 67%, 32%, 0.16)',
       },

@@ -1,7 +1,22 @@
 import { Mail, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-const Footer = () => {
+const Footer = ({ light = false }: { light?: boolean }) => {
+  if (light) return (
+    <footer className="border-t border-border bg-card px-6 py-10 text-foreground">
+      <div className="container flex flex-col items-center gap-4 text-center">
+        <Link to="/" className="font-serif text-xl font-semibold text-primary no-underline">DIEGO ALLAS</Link>
+        <a href="https://wa.me/5562999688700?text=Ol%C3%A1%20Diego!" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-guia-green no-underline hover:underline">
+          <MessageCircle className="h-4 w-4" /> WhatsApp: (62) 99968-8700
+        </a>
+        <a href="mailto:anfitriaonexialista@gmail.com" className="inline-flex flex-wrap justify-center items-center gap-2 text-sm text-muted-foreground no-underline hover:text-primary break-all">
+          <Mail className="h-4 w-4" /> anfitriaonexialista@gmail.com
+        </a>
+        <Link to="/" className="text-sm text-primary hover:underline">Conheça Diego Allas</Link>
+        <p className="text-xs text-muted-foreground">Goiânia-GO · Atendimento presencial, híbrido ou remoto · {new Date().getFullYear()}</p>
+      </div>
+    </footer>
+  );
   return (
     <footer style={{ background: '#0a0e14' }} className="pt-8 pb-10 px-4 md:px-6 border-t border-yellow-600/10">
       <div className="max-w-5xl mx-auto flex flex-col items-center gap-4">
@@ -26,7 +41,6 @@ const Footer = () => {
         </a>
 
         <div className="flex flex-wrap justify-center gap-4 text-xs text-white/35">
-          <Link to="/apresentacao" className="text-inherit hover:text-white">Caso documentado</Link>
           <Link to="/diagnostico" className="text-inherit hover:text-white">Diagnóstico</Link>
         </div>
 

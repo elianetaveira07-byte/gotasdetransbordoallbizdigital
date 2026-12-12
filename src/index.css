@@ -164,3 +164,22 @@
 .welcome-ring {
   animation: welcome-ring 2.2s ease-out infinite;
 }
+
+/* A light, isolated palette for the interactive assessment. */
+.diagnostico-theme {
+  --background: 210 25% 98%;
+  --foreground: 220 25% 17%;
+  --card: 0 0% 100%;
+  --card-foreground: 220 25% 17%;
+  --secondary: 210 30% 96%;
+  --muted: 210 22% 93%;
+  --muted-foreground: 220 12% 39%;
+  --border: 214 22% 85%;
+  --input: 214 22% 78%;
+  --destructive: 0 69% 39%;
+  --amber: 36 90% 29%;
+  --amber-light: 44 90% 95%;
+  --diagnostic-warning: 18 80% 35%;
+  --diagnostic-warning-light: 22 85% 96%;
+  --shadow-diagnostic: 0 3px 14px hsl(220 25% 17% / 0.04);
+}

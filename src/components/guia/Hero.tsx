@@ -1,5 +1,4 @@
-import { Heart, ArrowDown, MessageCircle, FileCheck2 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Heart, ArrowDown, MessageCircle } from 'lucide-react';
 import diegoPerfil from '@/assets/diego_allas_perfil_2026.webp.asset.json';
 
 const Hero = () => {
@@ -51,12 +50,6 @@ const Hero = () => {
               >
                 <Heart className="w-5 h-5 text-red-400" /> Conheça minha história
               </a>
-              <Link
-                to="/apresentacao"
-                className="bg-yellow-400 text-[#0D1117] text-base font-semibold px-7 py-3.5 rounded-full inline-flex items-center gap-2.5 transition-all hover:bg-yellow-300 no-underline"
-              >
-                <FileCheck2 className="w-5 h-5" /> Ver caso documentado
-              </Link>
             </div>
             <div className="mt-6 inline-flex flex-col sm:flex-row sm:items-center gap-3">
               <a
