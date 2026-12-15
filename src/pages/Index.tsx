@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import Navbar from '@/components/guia/Navbar';
-import PerfilProfissionalSection from '@/components/guia/PerfilProfissionalSection';
 import FamilySection from '@/components/guia/FamilySection';
 import CarouselSection from '@/components/guia/CarouselSection';
 import InstitutionsSection from '@/components/guia/InstitutionsSection';
@@ -25,7 +24,6 @@ const Index = () => {
   return (
     <div className="scroll-smooth">
       <Navbar />
-      <PerfilProfissionalSection />
       <FamilySection />
       <CarouselSection />
       <InstitutionsSection />
