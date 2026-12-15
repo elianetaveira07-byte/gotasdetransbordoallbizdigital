@@ -467,10 +467,10 @@ const Diagnostico = () => {
           alt="Cozinha de restaurante à noite vista através de um vidro, com linhas de projeto sobrepostas"
           width={1600}
           height={912}
-          className="absolute inset-0 w-full h-full object-contain opacity-20"
+          className="absolute inset-0 w-full h-full object-contain"
         />
         <div className="absolute inset-0 bg-card/90" />
-        <div className="container relative py-16 md:py-24">
+        <div className="container relative py-12 md:py-16">
           <span className="text-[11px] font-bold tracking-normal uppercase text-primary bg-guia-blue-light border border-primary/20 inline-block px-3.5 py-1.5 rounded-full mb-5">
             Diagnóstico gratuito · 24 pontos · sem cadastro
           </span>
@@ -607,10 +607,10 @@ const Diagnostico = () => {
                             const ativo = atual === o.valor;
                             const estilo =
                               o.valor === 'sim'
-                                ? 'bg-guia-green-light border-guia-green text-guia-green'
+                                ? 'bg-guia-green-light border-guia-green text-guia-green hover:bg-guia-green-light hover:text-guia-green'
                                 : o.valor === 'parcial'
-                                  ? 'bg-guia-amber-light border-guia-amber text-guia-amber'
-                                  : 'bg-destructive/5 border-destructive text-destructive';
+                                  ? 'bg-guia-amber-light border-guia-amber text-guia-amber hover:bg-guia-amber-light hover:text-guia-amber'
+                                  : 'bg-destructive/5 border-destructive text-destructive hover:bg-destructive/5 hover:text-destructive';
                             return (
                               <Button variant="outline"
                                 key={o.valor}
@@ -776,7 +776,7 @@ const Diagnostico = () => {
                 <Button variant="outline"
                   type="button"
                   onClick={reiniciar}
-                  className="inline-flex items-center justify-center gap-2 border border-white/20 hover:bg-muted text-muted-foreground text-sm font-semibold px-6 py-3.5 rounded-full transition-colors"
+                  className="h-auto min-h-12 whitespace-normal border-input bg-card text-foreground hover:bg-muted hover:text-foreground px-6 py-3.5"
                 >
                   <RotateCcw className="w-4 h-4" /> Refazer
                 </Button>
